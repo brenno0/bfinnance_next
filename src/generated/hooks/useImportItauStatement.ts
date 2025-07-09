@@ -3,8 +3,8 @@
  * Do not edit manually.
  */
 
-import client from '@kubb/plugin-client/clients/axios'
-import type { RequestConfig, ResponseConfig, ResponseErrorConfig } from '@kubb/plugin-client/clients/axios'
+import client from '../../lib/requests/client/client.ts'
+import type { RequestConfig, ResponseConfig, ResponseErrorConfig } from '../../lib/requests/client/client.ts'
 import type { UseMutationOptions, QueryClient } from '@tanstack/react-query'
 import type { ImportItauStatementMutationRequest, ImportItauStatementMutationResponse, ImportItauStatement400 } from '../models/ImportItauStatement.ts'
 import { useMutation } from '@tanstack/react-query'

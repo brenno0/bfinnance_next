@@ -35,7 +35,7 @@ export const SignInUI = () => {
         try {
             const { email, password } = getValues()
             const { data: { token } } = await authenticateUser({ data: { email, password } })
-            setServerCookie('authToken', token)
+            await setServerCookie('authToken', token)
             Cookies.set('authToken', token)
             window.location.reload();
             showSuccessToast({ successMessage:'Authentication concluded', successDescription:'Now you can enjoy our platform 😊' })

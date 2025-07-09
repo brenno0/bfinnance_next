@@ -3,12 +3,12 @@
  * Do not edit manually.
  */
 
-import client from '@kubb/plugin-client/clients/axios'
-import type { RequestConfig, ResponseErrorConfig } from '@kubb/plugin-client/clients/axios'
+import client from '../../lib/requests/client/client.ts'
+import type { RequestConfig, ResponseErrorConfig } from '../../lib/requests/client/client.ts'
 import type { ListTransactionsQueryResponse, ListTransactionsQueryParams, ListTransactions400, ListTransactions500 } from '../models/ListTransactions.ts'
 
 function getListTransactionsUrl() {
-  return `http://localhost:3333/transactions` as const
+  return `/transactions` as const
 }
 
 /**

@@ -20,7 +20,8 @@ export const config:UserConfig = {
         },
     }),
     pluginClient({
-        baseURL:'http://localhost:3333',
+        client: 'axios',
+        importPath:'../../lib/requests/client/client.ts',
         output: {
           path:'./api'
         },
@@ -31,11 +32,11 @@ export const config:UserConfig = {
           path:'./hooks'
         },
         paramsType:'inline',
-        pathParamsType:'object',
+        pathParamsType:'object', 
         suspense:false,
         client: {
-            baseURL:'http://localhost:3333',
-            dataReturnType:'full',
+          importPath: '../../lib/requests/client/client.ts',
+          dataReturnType:'full',
         }
     }),
   ]

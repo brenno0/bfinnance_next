@@ -3,12 +3,12 @@
  * Do not edit manually.
  */
 
-import client from '@kubb/plugin-client/clients/axios'
-import type { RequestConfig, ResponseErrorConfig } from '@kubb/plugin-client/clients/axios'
+import client from '../../lib/requests/client/client.ts'
+import type { RequestConfig, ResponseErrorConfig } from '../../lib/requests/client/client.ts'
 import type { CreateTransactionAccountMutationRequest, CreateTransactionAccountMutationResponse } from '../models/CreateTransactionAccount.ts'
 
 function getCreateTransactionAccountUrl() {
-  return `http://localhost:3333/accounts/create` as const
+  return `/accounts/create` as const
 }
 
 /**

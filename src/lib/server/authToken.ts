@@ -19,7 +19,7 @@ export const setServerCookie = async (name:string,cookie:string, options?:Serial
 
 export const getServerCookie = async (name:string) => {
     const cookieStore = await cookies();
-    cookieStore.get(name);
+    return cookieStore.get(name);
 }
 
 export const destroyServerCookie = async (name:string) => {

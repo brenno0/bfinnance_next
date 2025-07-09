@@ -3,8 +3,8 @@
  * Do not edit manually.
  */
 
-import client from '@kubb/plugin-client/clients/axios'
-import type { RequestConfig, ResponseErrorConfig } from '@kubb/plugin-client/clients/axios'
+import client from '../../lib/requests/client/client.ts'
+import type { RequestConfig, ResponseErrorConfig } from '../../lib/requests/client/client.ts'
 import type {
   ImportNubankStatementMutationRequest,
   ImportNubankStatementMutationResponse,
@@ -14,7 +14,7 @@ import type {
 } from '../models/ImportNubankStatement.ts'
 
 function getImportNubankStatementUrl() {
-  return `http://localhost:3333/import-statement/nubank` as const
+  return `/import-statement/nubank` as const
 }
 
 /**

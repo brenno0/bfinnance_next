@@ -3,12 +3,12 @@
  * Do not edit manually.
  */
 
-import client from '@kubb/plugin-client/clients/axios'
-import type { RequestConfig, ResponseErrorConfig } from '@kubb/plugin-client/clients/axios'
+import client from '../../lib/requests/client/client.ts'
+import type { RequestConfig, ResponseErrorConfig } from '../../lib/requests/client/client.ts'
 import type { CreateUserMutationRequest, CreateUserMutationResponse, CreateUser400 } from '../models/CreateUser.ts'
 
 function getCreateUserUrl() {
-  return `http://localhost:3333/auth/sign-up` as const
+  return `/auth/sign-up` as const
 }
 
 /**

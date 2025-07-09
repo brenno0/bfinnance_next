@@ -80,7 +80,7 @@ export type ListTransactions200 = {
    * @type string
    */
   type: ListTransactions200TypeEnum
-}
+}[]
 
 /**
  * @description Default Response
