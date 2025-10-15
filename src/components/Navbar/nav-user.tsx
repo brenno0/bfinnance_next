@@ -93,28 +93,28 @@ export function NavUser({
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <Sparkles />
-                Ver planos
+                Talk with AI
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem onClick={() => router.push('/user')} >
                 <BadgeCheck />
-                Meu perfil
+                My Profile
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <CreditCard />
-                Pagamentos
+                Payments
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <Bell />
-                Notificações  
+                Notifications  
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={onSignOut} >
               <LogOut />
-              Sair
+              Log-out
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

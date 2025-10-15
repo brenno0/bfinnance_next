@@ -25,8 +25,12 @@ import {
   SidebarMenuItem
 } from "@/components/ui/sidebar"
 import { NavMain } from "./nav-main"
+import { usePathname } from "next/navigation"
+
 
 export function NavItems({ items }: INavItemsProps) {
+  const pathname = usePathname()
+  
   const filteredItems = items.filter(item => item.isDroppable)
   return (
     <SidebarGroup>
@@ -39,10 +43,10 @@ export function NavItems({ items }: INavItemsProps) {
                 children: item.name,
                 hidden: false,
               }}
-              className="px-2.5 md:px-2 group-data-[collapsible=icon]:justify-center"
+              className={`${pathname === item.url ? 'bg-primary-200' : ''} px-2.5 md:px-2 group-data-[collapsible=icon]:justify-center`}
             >
               <a href={item.url} className="flex gap-2 items-center">
-                <item.icon color="#45877b" size={24} />
+                <item.icon color="#5e3bee" size={24} />
                 <span className="text-primary font-semibold group-data-[collapsible=icon]:hidden">{item.name}</span>
               </a>
             </SidebarMenuButton>

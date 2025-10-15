@@ -1,21 +1,20 @@
 "use client"
 import { AppSidebar } from "@/components/Navbar";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { IDecodedToken, IUser } from "@/models/components/NavBar.ts";
-import Cookies from "js-cookie";
-import { decode as jwtDecode } from "jsonwebtoken";
+import { useGetUser } from "@/generated";
+import { IUser } from "@/models/components/NavBar.ts";
 
 
 const PrivateLayout = ({ children }: { children: React.ReactNode }) => {
 
-    const authToken = Cookies.get('authToken');
-    const decodedUserInfo = jwtDecode(authToken as string) as IDecodedToken;
-    
-    
+
+    const twelveHoursInMilliseconds = 1000 * 60 * 60 * 12
+    const { data } = useGetUser({ query: { staleTime: twelveHoursInMilliseconds },}) 
+
     const user:IUser = { 
-        ...decodedUserInfo as unknown as IUser,
-        avatar:`https://ui-avatars.com/api/?name=${decodedUserInfo?.name}&background=random`,
-        email:decodedUserInfo?.sub,
+        ...data?.data as unknown as IUser,
+        avatar:`https://ui-avatars.com/api/?name=${data?.data.name}&background=random`,
+        email:data?.data.email as string,
     }  
 
     return (

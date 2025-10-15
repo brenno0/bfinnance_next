@@ -57,11 +57,11 @@ export const columns: ColumnDef<ITransactions>[] = [
     cell: ({ row }) => (
       <div className="capitalize flex justify-center items-center">
         {row.getValue("type") === "EXPENSE" ? (
-          <div className="h-6 w-20 flex items-center justify-center bg-error-primary text-white rounded-full">
+          <div className="h-6 w-20 flex items-center justify-center text-error-primary rounded-full">
             {String(row.getValue("type")).toLowerCase()}
           </div>
         ) : (
-          <div className="h-6 w-20 flex items-center justify-center bg-primary text-white rounded-full">
+          <div className="h-6 w-20 flex items-center justify-center text-primary rounded-full">
             {String(row.getValue("type")).toLowerCase()}
           </div>
         )}

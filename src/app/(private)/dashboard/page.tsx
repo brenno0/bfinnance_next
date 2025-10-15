@@ -1,11 +1,11 @@
-import { Separator } from "@/components/ui/separator";
-import { BanknoteArrowDown, Bell, Landmark, LayoutDashboard } from "lucide-react";
+import { BanknoteArrowDown, Landmark, LayoutDashboard, Plus } from "lucide-react";
 import { TableInfos } from "./ui";
 import { listTransactions } from "@/generated";
 import { getServerCookie } from "@/lib/server/authToken";
 import { SIGNATURES } from "@/enums/signatures";
 import { SearchParams } from "nuqs";
 import { loadDashboardSearchParams } from "./ui/utils/server/searchParams";
+import { Button } from "@/components/ui/button";
 
 type PageProps = {
     searchParams: Promise<SearchParams>
@@ -16,7 +16,6 @@ export default async function Dashboard ({ searchParams }: Readonly<PageProps>) 
     const authToken = await getServerCookie('authToken')
     
     const { amount, finalDate, startDate } = await loadDashboardSearchParams(searchParams)
-    console.log('BRENNO',amount, finalDate, startDate)
     const formattedAmount = amount !== 0 ? String(amount) : undefined;
 
     const { data } = await listTransactions({ amount:formattedAmount, startDate:startDate, finalDate: finalDate }, { headers: { "Authorization": `Bearer ${authToken?.value}` }  });
@@ -46,10 +45,6 @@ export default async function Dashboard ({ searchParams }: Readonly<PageProps>) 
 
     return (
         <div className="w-full px-4" >
-            <div className="flex justify-end m-6" >
-                <Bell color="#5e3bee" />
-            </div>
-            <Separator />
 
             <div className="w-full flex justify-start mt-8" >
                 <p className="color-primary flex gap-1 text-primary" >
@@ -100,8 +95,10 @@ export default async function Dashboard ({ searchParams }: Readonly<PageProps>) 
                    </div>
                 </div>
             </div>
-            <div className="mt-3" >
+            <div className="mt-32 mb-10" >
                 <TableInfos transactionsData={data} />
+                <Button size="icon" className="fixed bottom-10 right-20 " ><Plus /></Button>
+
             </div>
 
             

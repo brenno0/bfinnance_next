@@ -29,9 +29,6 @@ interface TableInfosProps {
 }
 
 export const TableInfos = ({ transactionsData }: TableInfosProps) => {
-  
-  const {} = useListTransactions();
-  
   const router = useRouter();
   const [filters, setFilters] = useQueryStates(
     {

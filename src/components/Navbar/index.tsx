@@ -23,16 +23,16 @@ export function AppSidebar({ user , ...props}:Readonly<IAppSideBarProps>) {
       {...props}
     >
       <SidebarContent>
-        <p className="text-primary text-2xl text-center font-bold my-10 group-data-[collapsible=icon]:hidden">Psicomatch</p>
+        <p className="text-primary text-2xl text-center font-bold my-10 group-data-[collapsible=icon]:hidden">BFinnances</p>
         <div className="hidden group-data-[collapsible=icon]:flex justify-center items-center mt-5 mb-10">
             <SidebarMenuButton
             tooltip={{
-              children: 'Psycomatch - Tecnologia e saúde mental em um só lugar',
+              children: 'BFinnances - All your finances in just one place.',
               hidden: false,
             }}
             className="w-8 h-8 text-primary hover:text-primary font-bold flex items-center justify-center text-lg px-2.5 md:px-2 group-data-[collapsible=icon]:justify-center"
             >
-              P
+              BF
             </SidebarMenuButton>
         </div>
         {categories.map((category, index) => (

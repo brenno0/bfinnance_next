@@ -20,11 +20,11 @@ export type ListTransactionsQueryParams = {
    */
   amount?: string
   /**
-   * @type string | undefined, date-time
+   * @type string | undefined
    */
   startDate?: string
   /**
-   * @type string | undefined, date-time
+   * @type string | undefined
    */
   finalDate?: string
   /**
@@ -63,7 +63,7 @@ export type ListTransactions200 = {
   /**
    * @type string
    */
-  categoryId: string
+  categoryId: string | null
   /**
    * @type string, date-time
    */
